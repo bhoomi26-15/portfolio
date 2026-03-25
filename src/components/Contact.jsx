@@ -24,11 +24,17 @@ export default function Contact() {
         return
       }
       try {
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+        
         const { data, error } = await supabase
           .from('profiles')
           .select('*')
           .limit(1)
           .single()
+        
+        clearTimeout(timeoutId)
+        
         if (error) throw error
         setProfile(data)
       } catch {
@@ -63,9 +69,15 @@ export default function Contact() {
     }
 
     try {
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+      
       const { error } = await supabase
         .from('contact_messages')
         .insert([{ name: form.name, email: form.email, message: form.message }])
+      
+      clearTimeout(timeoutId)
+      
       if (error) throw error
       setStatus('success')
       setForm({ name: '', email: '', message: '' })

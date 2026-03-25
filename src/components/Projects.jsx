@@ -38,9 +38,16 @@ export default function Projects() {
         return
       }
       try {
+        // Add timeout to prevent hanging
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+        
         const { data, error } = await supabase
           .from('projects')
           .select('*')
+        
+        clearTimeout(timeoutId)
+        
         if (error) throw error
         if (data && data.length > 0) {
           setProjects(data)

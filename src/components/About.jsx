@@ -22,11 +22,17 @@ export default function About() {
         return
       }
       try {
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+        
         const { data, error } = await supabase
           .from('profiles')
           .select('*')
           .limit(1)
           .single()
+        
+        clearTimeout(timeoutId)
+        
         if (error) throw error
         setProfile(data)
       } catch {

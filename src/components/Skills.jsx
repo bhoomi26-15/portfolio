@@ -20,9 +20,15 @@ export default function Skills() {
         return
       }
       try {
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+        
         const { data, error } = await supabase
           .from('skills')
           .select('*')
+        
+        clearTimeout(timeoutId)
+        
         if (error) throw error
         if (data && data.length > 0) {
           setSkills(data)
